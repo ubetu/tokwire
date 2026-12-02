@@ -1,0 +1,21 @@
+{
+  "backend": "auto",
+  "host": "127.0.0.1",
+  "port": 5000,
+  "model_dir": "/path/to/your/model-folder",
+  "default_effort": "medium",
+  "default_thinking_budget": 8000,
+  "default_max_tokens": 8192,
+  "ctx_size": 32768,
+  "cache_mode": "Q4",
+  "max_batch_size": 2,
+  "cpu_cache_mb": 4096,
+  "mtp": true,
+  "draft_tokens": 4,
+  "draft_confidence": 0.40,
+  "sparse_draft_head": 8192,
+  "hybrid_draft_tokens": 0,
+  "warmup": true,
+  "stop_on_loop": true,
+  "binary_ipc": true
+}

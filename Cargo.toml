@@ -1,0 +1,32 @@
+[package]
+name = "tokwire"
+version = "0.2.0"
+edition = "2024"
+license = "MIT"
+description = "Fast cross-platform Rust OpenAI + Anthropic inference server with native BPE tokenization, multiplexed binary IPC, continuous batching, thinking_budget, and pluggable ExLlamaV3 (CUDA/ROCm) & MLX (Apple Silicon) GPU workers."
+
+[dependencies]
+anyhow = "1"
+async-stream = "0.3"
+axum = "0.8"
+clap = { version = "4", features = ["derive"] }
+futures-core = "0.3"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["client", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+minijinja = { version = "2", features = ["builtins", "json", "macros", "loop_controls"] }
+minijinja-contrib = { version = "2", features = ["pycompat"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokenizers = { version = "0.21", default-features = false, features = ["fancy-regex"] }
+tokio = { version = "1", features = ["full"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

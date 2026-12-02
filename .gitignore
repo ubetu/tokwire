@@ -1,0 +1,18 @@
+# Rust build artifacts
+/target/
+
+# Python cache
+**/__pycache__/
+*.py[cod]
+*.pyo
+
+# Local user configs & secrets
+/config.json
+.env
+.env.*
+
+# IDE / OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
